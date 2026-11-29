@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Albums — Brandon Gable Photography</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="albums-page">
+
+  <header>
+    <h1>Brandon Gable Photography</h1>
+    <nav>
+      <a href="../index.html">Home</a>
+      <span class="active" aria-current="page">Albums</span>
+      <a href="../travels/index.html">Travels</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="carousel">
+    <div class="carousel-track">
+
+      <a class="carousel-slide" href="../weddings/index.html">
+        <img src="../images/albums/weddings.jpg" alt="Weddings">
+        <span class="slide-title">Weddings</span>
+      </a>
+
+      <a class="carousel-slide" href="../engagements/index.html">
+        <img src="../images/albums/engagements.jpg" alt="Engagements">
+        <span class="slide-title">Engagements</span>
+      </a>
+
+      <a class="carousel-slide" href="../portraits/index.html">
+        <img src="../images/albums/portraits.jpg" alt="Portraits">
+        <span class="slide-title">Portraits</span>
+      </a>
+
+      <a class="carousel-slide" href="../families/index.html">
+        <img src="../images/albums/families.jpg" alt="Families">
+        <span class="slide-title">Families</span>
+      </a>
+
+    </div>
+
+    <button class="carousel-btn prev" aria-label="Previous album">&#10094;</button>
+    <button class="carousel-btn next" aria-label="Next album">&#10095;</button>
+
+    <div class="carousel-dots">
+      <button class="dot active" aria-label="Go to Weddings"></button>
+      <button class="dot" aria-label="Go to Engagements"></button>
+      <button class="dot" aria-label="Go to Portraits"></button>
+      <button class="dot" aria-label="Go to Families"></button>
+    </div>
+  </main>
+
+  <script src="../js/carousel.js"></script>
+</body>
+</html>

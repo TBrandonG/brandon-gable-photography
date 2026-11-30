@@ -4,18 +4,18 @@
 
 # (output HTML file, page title / heading, JSON file, back-link label, back-link href)
 PAGES = [
-    ("public/weddings/davis.html",    "Adam & Lindsey",      "data/weddings-davis.json",        "Weddings",    "index.html"),
-    ("public/weddings/eakles.html",   "Anthony & Cara",      "data/weddings-eakles.json",       "Weddings",    "index.html"),
-    ("public/weddings/england.html",  "Travis & Whitney",    "data/weddings-england.json",      "Weddings",    "index.html"),
-    ("public/weddings/phipps.html",   "Brian & Laura",       "data/weddings-phipps.json",       "Weddings",    "index.html"),
-    ("public/engagements/davis.html", "Adam & Lindsey",      "data/engagements-davis.json",     "Engagements", "index.html"),
-    ("public/engagements/phipps.html","Brian & Laura",       "data/engagements-phipps.json",    "Engagements", "index.html"),
-    ("public/portraits/adri-beach.html",    "Adrianna - Beach",  "data/portraits-adri-beach.json",    "Portraits", "index.html"),
-    ("public/portraits/adri-senior.html",   "Adrianna - Senior", "data/portraits-adri-senior.json",   "Portraits", "index.html"),
-    ("public/portraits/brenden-senior.html","Brenden - Senior",  "data/portraits-brenden-senior.json","Portraits", "index.html"),
-    ("public/portraits/rachel-senior.html", "Rachel - Senior",   "data/portraits-rachel-senior.json", "Portraits", "index.html"),
-    ("public/families/carrie.html",   "Carrie's Family",     "data/families-carrie.json",       "Families",    "index.html"),
-    ("public/families/mcmurtry.html", "The McMurtry Family", "data/families-mcmurtry.json",     "Families",    "index.html"),
+    ("public/weddings/davis.html",          "Adam & Lindsey",       "data/weddings-davis.json",             "Weddings",     "index.html",   "../images/weddings/davis/029_Davis_Wedding-136.jpg"),
+    ("public/weddings/eakles.html",         "Anthony & Cara",       "data/weddings-eakles.json",            "Weddings",     "index.html",   "../images/weddings/eakles/004_Eakles-202.jpg"),
+    ("public/weddings/england.html",        "Travis & Whitney",     "data/weddings-england.json",           "Weddings",     "index.html",   "../images/weddings/england/049_England_Wedding-157.jpg"),
+    ("public/weddings/phipps.html",         "Brian & Laura",        "data/weddings-phipps.json",            "Weddings",     "index.html",   "../images/weddings/phipps/063_Phipps_Wedding-468.jpg"),
+    ("public/engagements/davis.html",       "Adam & Lindsey",       "data/engagements-davis.json",          "Engagements",  "index.html",   "../images/engagements/davis/034_Davis_Engagement-9.jpg"),
+    ("public/engagements/phipps.html",      "Brian & Laura",        "data/engagements-phipps.json",         "Engagements",  "index.html",   "../images/engagements/phipps/008_PhippsEngagement-29.jpg"),
+    ("public/portraits/adri-beach.html",    "Adrianna - Beach",     "data/portraits-adri-beach.json",       "Portraits",    "index.html",   "../images/portraits/adri-beach/003_Adri_Beach_2021-36.jpg"),
+    ("public/portraits/adri-senior.html",   "Adrianna - Senior",    "data/portraits-adri-senior.json",      "Portraits",    "index.html",   "../images/portraits/adri-senior/002_Adri_Pano-1.jpg"),
+    ("public/portraits/brenden-senior.html","Brenden - Senior",     "data/portraits-brenden-senior.json",   "Portraits",    "index.html",   "../images/portraits/brenden-senior/007_B_Grad-26.jpg"),
+    ("public/portraits/rachel-senior.html", "Rachel - Senior",      "data/portraits-rachel-senior.json",    "Portraits",    "index.html",   "../images/portraits/rachel-senior/012_RachPano1-1.jpg"),
+    ("public/families/carrie.html",         "Carrie's Family",      "data/families-carrie.json",            "Families",     "index.html",   "../images/families/carrie/012_Carrie_Fall-3.jpg"),
+    ("public/families/mcmurtry.html",       "The McMurtry Family",  "data/families-mcmurtry.json",          "Families",     "index.html",   "../images/families/mcmurtry/024_McMurtry-44.jpg"),
 ]
 
 TEMPLATE = """<!DOCTYPE html>
@@ -44,7 +44,11 @@ TEMPLATE = """<!DOCTYPE html>
       <h1>{title}</h1>
     </div>
 
-    <div class="gallery" data-json="{json}" data-base="../"></div>
+    <div class="power-image">
+     <img src="{power}" alt="{title}">
+    </div>
+    
+    <div class="gallery" data-json="{json}" data-base="../" data-power="{power}"></div>
   </main>
 
   <script src="../js/masonry.js"></script>
@@ -52,12 +56,13 @@ TEMPLATE = """<!DOCTYPE html>
 </html>
 """
 
-for output, title, json_file, back_label, back_href in PAGES:
+for output, title, json_file, back_label, back_href, power in PAGES:
     html = TEMPLATE.format(
         title=title,
         json=json_file,
         back_label=back_label,
-        back_href=back_href
+        back_href=back_href,
+        power=power
     )
     with open(output, "w", encoding="utf-8") as f:
         f.write(html)

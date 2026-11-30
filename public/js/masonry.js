@@ -61,7 +61,15 @@ async function buildGallery() {
   const response = await fetch(base + jsonFile);
   const photos = await response.json();
 
-  shuffle(photos);
+  // Power image is shown large at the top — don't repeat it in the masonry
+  const powerFile = gallery.dataset.power?.split('/').pop();
+  const visiblePhotos = powerFile
+    ? photos.filter(p => !p.src.endsWith(powerFile))
+    : photos;
+
+  if (gallery.dataset.shuffle === 'true') {
+    shuffle(visiblePhotos);
+  }
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -72,7 +80,7 @@ async function buildGallery() {
     });
   }, { threshold: 0.1 });
 
-  photos.forEach(photo => {
+  visiblePhotos.forEach(photo => {
     const img = document.createElement('img');
     img.src = base + photo.src;   // "../" + "images/travels/..." on travels page
     img.alt = photo.alt;

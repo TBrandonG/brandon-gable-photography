@@ -40,12 +40,26 @@ def build_gallery(image_folder, output_file, src_prefix):
             "height": height
         })
 
+    # --- Story order: if tools/order/<gallery>.txt exists, sort by it ---
+    # Gallery name comes from the JSON filename: weddings-davis.json -> weddings-davis.txt
+    order_name = os.path.splitext(os.path.basename(output_file))[0] + ".txt"
+    order_path = os.path.join("tools", "order", order_name)
+    if os.path.exists(order_path):
+        with open(order_path, encoding="utf-8") as f:
+            order = [line.strip() for line in f if line.strip()]
+        rank = {name: i for i, name in enumerate(order)}
+        # Listed photos first in story order, unlisted photos after (alphabetical)
+        photos.sort(key=lambda p: (0, rank[os.path.basename(p["src"])])
+                    if os.path.basename(p["src"]) in rank
+                    else (1, os.path.basename(p["src"])))
+        print(f"  story order applied from {order_path}")
+
     os.makedirs(os.path.dirname(output_file), exist_ok=True)
     with open(output_file, "w", encoding="utf-8") as f:
         json.dump(photos, f, indent=2)
 
     print(f"{image_folder}: wrote {len(photos)} photos to {output_file}")
-
+    
 # Build every gallery in the list
 for folder, output, prefix in GALLERIES:
     build_gallery(folder, output, prefix)

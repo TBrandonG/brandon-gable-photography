@@ -3,6 +3,8 @@
 # Run after changing the template:  python tools/build-pages.py
 
 # (output HTML file, page title / heading, JSON file, back-link label, back-link href)
+import os
+
 PAGES = [
     ("public/weddings/davis.html",          "Adam & Lindsey",       "data/weddings-davis.json",             "Weddings",     "index.html",   "../images/weddings/davis/029_Davis_Wedding-136.jpg"),
     ("public/weddings/eakles.html",         "Anthony & Cara",       "data/weddings-eakles.json",            "Weddings",     "index.html",   "../images/weddings/eakles/004_Eakles-202.jpg"),
@@ -40,14 +42,14 @@ TEMPLATE = """<!DOCTYPE html>
 
   <main class="gallery-main">
     <div class="gallery-bar">
-      <a class="back-btn" href="{back_href}">&larr; {back_label}</a>
+      <a class="back-btn" href="{back_href}#{slug}">&larr; {back_label}</a>
       <h1>{title}</h1>
     </div>
 
     <div class="power-image">
      <img src="{power}" alt="{title}">
     </div>
-    
+
     <div class="gallery" data-json="{json}" data-base="../" data-power="{power}"></div>
   </main>
 
@@ -57,12 +59,14 @@ TEMPLATE = """<!DOCTYPE html>
 """
 
 for output, title, json_file, back_label, back_href, power in PAGES:
+    slug = os.path.splitext(os.path.basename(output))[0]  # davis.html -> davis
     html = TEMPLATE.format(
         title=title,
         json=json_file,
         back_label=back_label,
         back_href=back_href,
-        power=power
+        power=power,
+        slug=slug
     )
     with open(output, "w", encoding="utf-8") as f:
         f.write(html)

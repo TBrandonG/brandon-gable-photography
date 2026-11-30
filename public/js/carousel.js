@@ -1,79 +1,133 @@
-// Albums peek carousel — infinite wrap, swipe, arrows, dots, keyboard
-const track = document.querySelector('.carousel-track');
-const dots = document.querySelectorAll('.carousel-dots .dot');
-const realSlides = document.querySelectorAll('.carousel-slide');
-const count = realSlides.length; // 4
+// Peek carousel with cloned slides for seamless wrap-around.
+// Supports: arrows, dots, keyboard, swipe/drag, URL hash start (#england).
+(function () {
+  const track = document.querySelector('.carousel-track');
+  if (!track) return;
 
-// Clone last slide to the front, first slide to the back
-track.prepend(realSlides[count - 1].cloneNode(true));
-track.append(realSlides[0].cloneNode(true));
+  const realSlides = [...track.querySelectorAll('.carousel-slide')];
+  const count = realSlides.length;
+  const prevBtn = document.querySelector('.carousel-btn.prev');
+  const nextBtn = document.querySelector('.carousel-btn.next');
+  const dotsContainer = document.querySelector('.carousel-dots');
 
-const slides = document.querySelectorAll('.carousel-slide'); // now 6
-let index = 1; // 1 = Weddings (0 is the Families clone)
-const GAP = 16;
+  // Clone TWO slides on each end so peeks are filled even during wrap
+  const CLONES = 2;
+  for (let i = 0; i < CLONES; i++) {
+    const endClone = realSlides[i % count].cloneNode(true);
+    endClone.classList.add('clone');
+    track.appendChild(endClone);
+  }
+  for (let i = CLONES - 1; i >= 0; i--) {
+    const startClone = realSlides[(count - CLONES + i) % count].cloneNode(true);
+    startClone.classList.add('clone');
+    track.insertBefore(startClone, track.firstChild);
+  }
 
-function slideWidth() {
-  return slides[0].offsetWidth + GAP;
-}
+  const slides = [...track.querySelectorAll('.carousel-slide')];
 
-function render(animate = true) {
-  track.style.transition = animate ? 'transform 0.5s ease' : 'none';
-  track.style.transform = `translateX(-${index * slideWidth()}px)`;
+  // Preload + decode cover images so slides appear instantly
+  realSlides.forEach(s => {
+    const img = s.querySelector('img');
+    if (img) {
+      const preload = new Image();
+      preload.src = img.src;
+      preload.decode().catch(() => {});
+    }
+  });
 
-  // Which real album is centered? (0=Weddings ... 3=Families)
-  const realIndex = (index - 1 + count) % count;
-  dots.forEach((dot, d) => dot.classList.toggle('active', d === realIndex));
-  slides.forEach((slide, s) => slide.classList.toggle('active', s === index));
-}
+  // Build dots
+  const dots = [];
+  if (dotsContainer) {
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot';
+      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      dot.addEventListener('click', () => goTo(i + CLONES));
+      dotsContainer.appendChild(dot);
+      dots.push(dot);
+    }
+  }
 
-function goTo(i) {
-  index = i;
-  render();
-}
+  let index = CLONES; // first real slide
+  let isAnimating = false;
+  let unlockTimer = null;
 
-// After animating onto a clone, jump (no animation) to the real slide
-track.addEventListener('transitionend', () => {
-  if (index === 0) { index = count; render(false); }          // Families clone -> real Families
-  if (index === count + 1) { index = 1; render(false); }      // Weddings clone -> real Weddings
-});
+  function slideWidth() {
+    return slides[0].offsetWidth + 16; // slide width + gap
+  }
 
-document.querySelector('.carousel-btn.next')
-  .addEventListener('click', () => goTo(index + 1));
-document.querySelector('.carousel-btn.prev')
-  .addEventListener('click', () => goTo(index - 1));
+  function render(animate) {
+    track.style.transition = animate ? 'transform 0.4s ease' : 'none';
+    track.style.transform = `translateX(${-index * slideWidth()}px)`;
 
-dots.forEach((dot, d) =>
-  dot.addEventListener('click', () => goTo(d + 1))); // +1 for the clone offset
+    // Instant jumps (animate=false) must not fade — that fade is the flash
+    if (!animate) track.classList.add('no-anim');
 
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowRight') goTo(index + 1);
-  if (e.key === 'ArrowLeft') goTo(index - 1);
-});
+    const realIndex = (index - CLONES + count) % count;
+    slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    dots.forEach((d, i) => d.classList.toggle('active', i === realIndex));
 
-// Finger swipe / mouse drag — either direction
-let startX = null;
+    if (!animate) {
+      void track.offsetHeight; // apply instantly before re-enabling transitions
+      track.classList.remove('no-anim');
+    }
+  }
 
-track.addEventListener('touchstart', (e) => {
-  startX = e.touches[0].clientX;
-}, { passive: true });
+  function goTo(newIndex) {
+    if (isAnimating) return;
+    isAnimating = true;
+    index = newIndex;
+    render(true);
+    clearTimeout(unlockTimer);
+    unlockTimer = setTimeout(() => { isAnimating = false; }, 450);
+  }
 
-track.addEventListener('touchend', (e) => {
-  if (startX === null) return;
-  const diff = startX - e.changedTouches[0].clientX;
-  if (Math.abs(diff) > 50) goTo(index + (diff > 0 ? 1 : -1));
-  startX = null;
-});
+  function next() { goTo(index + 1); }
+  function prev() { goTo(index - 1); }
 
-track.addEventListener('mousedown', (e) => { startX = e.clientX; });
-track.addEventListener('mouseup', (e) => {
-  if (startX === null) return;
-  const diff = startX - e.clientX;
-  if (Math.abs(diff) > 50) goTo(index + (diff > 0 ? 1 : -1));
-  startX = null;
-});
+  // After sliding into a clone zone, jump silently to the real slide
+  track.addEventListener('transitionend', (e) => {
+    if (e.target !== track || e.propertyName !== 'transform') return;
+    isAnimating = false;
+    clearTimeout(unlockTimer);
+    if (index < CLONES) {
+      index += count;
+      render(false);
+      void track.offsetHeight;
+    } else if (index >= CLONES + count) {
+      index -= count;
+      render(false);
+      void track.offsetHeight;
+    }
+  });
 
-// Recenter on window resize (slide width is in vw, so it changes)
-window.addEventListener('resize', () => render(false));
+  if (prevBtn) prevBtn.addEventListener('click', prev);
+  if (nextBtn) nextBtn.addEventListener('click', next);
 
-// Start centered on Weddings, no opening animation
-render(false);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') prev();
+    if (e.key === 'ArrowRight') next();
+  });
+
+  // Swipe / drag
+  let startX = null;
+  track.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+  track.addEventListener('pointerup', (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    if (dx > 50) prev();
+    else if (dx < -50) next();
+    startX = null;
+  });
+
+  window.addEventListener('resize', () => render(false));
+
+  // Start from URL hash if present (e.g. index.html#england)
+  const hash = location.hash.replace('#', '');
+  if (hash) {
+    const target = realSlides.findIndex(s => s.dataset.slide === hash);
+    if (target >= 0) index = target + CLONES;
+  }
+  render(false);
+})();

@@ -3,6 +3,7 @@ public/images/**/*.jpg
 public/images/**/*.jpeg
 public/images/**/*.png
 public/images/**/*.webp
+_duplicates/
 
 # Keep the images folder itself in Git, even when empty
 !public/images/.gitkeep

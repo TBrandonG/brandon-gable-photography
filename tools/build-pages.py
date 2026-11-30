@@ -32,15 +32,17 @@ TEMPLATE = """<!DOCTYPE html>
     <h1>Brandon Gable Photography</h1>
     <nav>
       <a href="../index.html">Home</a>
-      <a href="../albums/index.html">Albums</a>
+      <a class="active" href="../albums/index.html">Albums</a>
       <a href="../travels/index.html">Travels</a>
       <a href="../contact.html">Contact</a>
     </nav>
   </header>
 
-  <main>
-    <p><a href="{back_href}">&larr; Back to {back_label}</a></p>
-    <h1>{title}</h1>
+  <main class="gallery-main">
+    <div class="gallery-bar">
+      <a class="back-btn" href="{back_href}">&larr; {back_label}</a>
+      <h1>{title}</h1>
+    </div>
 
     <div class="gallery" data-json="{json}" data-base="../"></div>
   </main>

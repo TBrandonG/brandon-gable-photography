@@ -9,8 +9,20 @@ from PIL import Image
 # Add a line here for each new gallery — that's the only change needed later
 # (image folder, output JSON file, src prefix written into the JSON)
 GALLERIES = [
-    ("public/images",         "public/data/home-photos.json",   "images/"),
-    ("public/images/travels", "public/data/travel-photos.json", "images/travels/"),
+    ("public/images",                    "public/data/home-photos.json",           "images/"),
+    ("public/images/travels",            "public/data/travel-photos.json",         "images/travels/"),
+    ("public/images/weddings/davis",     "public/data/weddings-davis.json",        "images/weddings/davis/"),
+    ("public/images/weddings/eakles",    "public/data/weddings-eakles.json",       "images/weddings/eakles/"),
+    ("public/images/weddings/england",   "public/data/weddings-england.json",      "images/weddings/england/"),
+    ("public/images/weddings/phipps",    "public/data/weddings-phipps.json",       "images/weddings/phipps/"),
+    ("public/images/engagements/davis",  "public/data/engagements-davis.json",     "images/engagements/davis/"),
+    ("public/images/engagements/phipps", "public/data/engagements-phipps.json",    "images/engagements/phipps/"),
+    ("public/images/portraits/adri-beach",    "public/data/portraits-adri-beach.json",    "images/portraits/adri-beach/"),
+    ("public/images/portraits/adri-senior",   "public/data/portraits-adri-senior.json",   "images/portraits/adri-senior/"),
+    ("public/images/portraits/brenden-senior","public/data/portraits-brenden-senior.json","images/portraits/brenden-senior/"),
+    ("public/images/portraits/rachel-senior", "public/data/portraits-rachel-senior.json", "images/portraits/rachel-senior/"),
+    ("public/images/families/carrie",    "public/data/families-carrie.json",       "images/families/carrie/"),
+    ("public/images/families/mcmurtry",   "public/data/families-mcmurtry.json",     "images/families/mcmurtry/"),
 ]
 
 def build_gallery(image_folder, output_file, src_prefix):

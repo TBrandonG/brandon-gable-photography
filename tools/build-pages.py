@@ -34,7 +34,7 @@ TEMPLATE = """<!DOCTYPE html>
     <h1>Brandon Gable Photography</h1>
     <nav>
       <a href="../index.html">Home</a>
-      <a class="active" href="../albums/index.html">Albums</a>
+      <a class="active" href="../albums/index.html#{back_slug}">Albums</a>
       <a href="../travels/index.html">Travels</a>
       <a href="../contact.html">Contact</a>
     </nav>
@@ -60,13 +60,15 @@ TEMPLATE = """<!DOCTYPE html>
 
 for output, title, json_file, back_label, back_href, power in PAGES:
     slug = os.path.splitext(os.path.basename(output))[0]  # davis.html -> davis
+    back_slug = back_label.lower()
     html = TEMPLATE.format(
         title=title,
         json=json_file,
         back_label=back_label,
         back_href=back_href,
         power=power,
-        slug=slug
+        slug=slug,
+        back_slug=back_slug
     )
     with open(output, "w", encoding="utf-8") as f:
         f.write(html)

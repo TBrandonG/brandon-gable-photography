@@ -167,6 +167,7 @@ body.carousel-page main.carousel {
   padding: 0 10vw;
   box-sizing: border-box;
   transition: transform 0.5s ease;
+  touch-action: pan-y;
 }
 
 /* Suppress slide fades during instant clone jumps */
@@ -190,6 +191,9 @@ body.carousel-page main.carousel {
   object-fit: cover;
   object-position: center 30%;  /* bias crop toward the top — faces stay in */
   display: block;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /* Dim the peeking side slides a little so the center one pops */

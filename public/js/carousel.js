@@ -112,14 +112,32 @@
 
   // Swipe / drag
   let startX = null;
-  track.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+  let swiped = false;
+
+  track.addEventListener('pointerdown', (e) => {
+    startX = e.clientX;
+    swiped = false;
+    track.setPointerCapture(e.pointerId);
+  });
+
   track.addEventListener('pointerup', (e) => {
     if (startX === null) return;
     const dx = e.clientX - startX;
-    if (dx > 50) prev();
-    else if (dx < -50) next();
+    if (dx > 50) { prev(); swiped = true; }
+    else if (dx < -50) { next(); swiped = true; }
     startX = null;
   });
+
+  track.addEventListener('pointercancel', () => { startX = null; });
+
+  // A swipe shouldn't also trigger the slide's link click
+  track.addEventListener('click', (e) => {
+    if (swiped) {
+      e.preventDefault();
+      e.stopPropagation();
+      swiped = false;
+    }
+  }, true);
 
   window.addEventListener('resize', () => render(false));
 

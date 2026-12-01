@@ -1,5 +1,5 @@
 // Peek carousel with cloned slides for seamless wrap-around.
-// Supports: arrows, dots, keyboard, swipe/drag, URL hash start (#england).
+// Supports: arrows, dots, keyboard, swipe/drag, tap-to-open, URL hash start (#england).
 (function () {
   const track = document.querySelector('.carousel-track');
   if (!track) return;
@@ -113,13 +113,18 @@
     if (e.key === 'ArrowRight') next();
   });
 
-  // Swipe / drag — no pointer capture, so taps always reach the links
+  // Swipe / tap handling.
+  // Taps navigate manually (pointerup) so we never depend on the
+  // browser generating a click event after touch — on some phones
+  // that click never arrives for slides inside the transformed track.
   let startX = null;
-  let suppressNextClick = false;
+  let startTime = 0;
+  let downTarget = null;
 
   track.addEventListener('pointerdown', (e) => {
     startX = e.clientX;
-    suppressNextClick = false; // a new touch is a genuine tap, never suppress it
+    startTime = Date.now();
+    downTarget = e.target;
     // If a slide is still animating, snap it to rest so this
     // tap's down/up both land on the same (stationary) slide
     if (isAnimating) {
@@ -133,21 +138,28 @@
   window.addEventListener('pointerup', (e) => {
     if (startX === null) return;
     const dx = e.clientX - startX;
-    if (dx > 50) { prev(); suppressNextClick = true; }
-    else if (dx < -50) { next(); suppressNextClick = true; }
+    const dt = Date.now() - startTime;
+
+    if (dx > 50) {
+      prev();
+    } else if (dx < -50) {
+      next();
+    } else if (Math.abs(dx) < 10 && dt < 500) {
+      // It's a tap — open the tapped slide's page
+      const link = downTarget?.closest('a.carousel-slide');
+      if (link) {
+        e.preventDefault();
+        window.location.href = link.href;
+      }
+    }
     startX = null;
+    downTarget = null;
   });
 
-  window.addEventListener('pointercancel', () => { startX = null; });
-
-  // Block only the synthetic click that follows a swipe
-  track.addEventListener('click', (e) => {
-    if (suppressNextClick) {
-      e.preventDefault();
-      e.stopPropagation();
-      suppressNextClick = false;
-    }
-  }, true);
+  window.addEventListener('pointercancel', () => {
+    startX = null;
+    downTarget = null;
+  });
 
   window.addEventListener('resize', () => render(false));
 

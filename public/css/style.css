@@ -167,7 +167,7 @@ body.carousel-page main.carousel {
   padding: 0 10vw;
   box-sizing: border-box;
   transition: transform 0.5s ease;
-  touch-action: pan-y;
+  touch-action: none;
 }
 
 /* Suppress slide fades during instant clone jumps */
@@ -398,6 +398,7 @@ body.carousel-page main.carousel {
   align-items: center;
   justify-content: center;
   z-index: 1000;
+  touch-action: none;
 }
 
 .lightbox.open {

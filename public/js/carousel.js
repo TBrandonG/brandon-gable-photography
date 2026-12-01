@@ -86,11 +86,7 @@
   function next() { goTo(index + 1); }
   function prev() { goTo(index - 1); }
 
-  // After sliding into a clone zone, jump silently to the real slide
-  track.addEventListener('transitionend', (e) => {
-    if (e.target !== track || e.propertyName !== 'transform') return;
-    isAnimating = false;
-    clearTimeout(unlockTimer);
+  function jumpIfClone() {
     if (index < CLONES) {
       index += count;
       render(false);
@@ -100,6 +96,13 @@
       render(false);
       void track.offsetHeight;
     }
+  }
+
+  track.addEventListener('transitionend', (e) => {
+    if (e.target !== track || e.propertyName !== 'transform') return;
+    isAnimating = false;
+    clearTimeout(unlockTimer);
+    jumpIfClone();
   });
 
   if (prevBtn) prevBtn.addEventListener('click', prev);
@@ -117,6 +120,14 @@
   track.addEventListener('pointerdown', (e) => {
     startX = e.clientX;
     suppressNextClick = false; // a new touch is a genuine tap, never suppress it
+    // If a slide is still animating, snap it to rest so this
+    // tap's down/up both land on the same (stationary) slide
+    if (isAnimating) {
+      isAnimating = false;
+      clearTimeout(unlockTimer);
+      jumpIfClone();
+      render(false);
+    }
   });
 
   window.addEventListener('pointerup', (e) => {

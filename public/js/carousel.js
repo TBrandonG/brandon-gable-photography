@@ -112,30 +112,42 @@
 
   // Swipe / drag
   let startX = null;
-  let swiped = false;
+  let dragging = false;
+  let suppressClickUntil = 0;
 
   track.addEventListener('pointerdown', (e) => {
     startX = e.clientX;
-    swiped = false;
-    track.setPointerCapture(e.pointerId);
+    dragging = false;
+  });
+
+  track.addEventListener('pointermove', (e) => {
+    if (startX === null || dragging) return;
+    if (Math.abs(e.clientX - startX) > 10) {
+      dragging = true;
+      track.setPointerCapture(e.pointerId);
+    }
   });
 
   track.addEventListener('pointerup', (e) => {
     if (startX === null) return;
     const dx = e.clientX - startX;
-    if (dx > 50) { prev(); swiped = true; }
-    else if (dx < -50) { next(); swiped = true; }
+    if (dragging && dx > 50) { prev(); suppressClickUntil = Date.now() + 350; }
+    else if (dragging && dx < -50) { next(); suppressClickUntil = Date.now() + 350; }
     startX = null;
+    dragging = false;
   });
 
-  track.addEventListener('pointercancel', () => { startX = null; });
+  track.addEventListener('pointercancel', () => {
+    startX = null;
+    dragging = false;
+  });
 
-  // A swipe shouldn't also trigger the slide's link click
+  // A swipe shouldn't also trigger the slide's link click —
+  // suppress only clicks within 350ms of a swipe ending
   track.addEventListener('click', (e) => {
-    if (swiped) {
+    if (Date.now() < suppressClickUntil) {
       e.preventDefault();
       e.stopPropagation();
-      swiped = false;
     }
   }, true);
 

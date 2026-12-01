@@ -449,6 +449,14 @@ body.carousel-page main.carousel {
 /* Mobile — compact header so the sticky bar doesn't eat the screen */
 @media (max-width: 600px) {
 
+  /* Per-slide horizontal crop tuning (phone only) */
+  .carousel-slide.crop-x-25 img { object-position: 25% 30%; }
+  .carousel-slide.crop-x-35 img { object-position: 35% 30%; }
+  .carousel-slide.crop-x-45 img { object-position: 45% 30%; }
+  .carousel-slide.crop-x-60 img { object-position: 60% 30%; }
+  .carousel-slide.crop-x-65 img { object-position: 65% 30%; }
+  .carousel-slide.crop-bottom.crop-x-60 img { object-position: 60% 85%; }
+
   :root {
     --header-h: 81px;
   }

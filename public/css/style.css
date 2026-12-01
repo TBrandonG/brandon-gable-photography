@@ -455,6 +455,10 @@ body.carousel-page main.carousel {
   .carousel-slide.crop-x-45 img { object-position: 45% 30%; }
   .carousel-slide.crop-x-60 img { object-position: 60% 30%; }
   .carousel-slide.crop-x-65 img { object-position: 65% 30%; }
+  .carousel-slide.crop-x-85 img { object-position: 85% 30%; }
+  .carousel-slide.crop-x-90 img { object-position: 90% 30%; }
+  .carousel-slide.crop-x-95 img { object-position: 95% 30%; }
+  .carousel-slide.crop-x-100 img { object-position: 100% 30%; }
   .carousel-slide.crop-bottom.crop-x-60 img { object-position: 60% 85%; }
 
   :root {

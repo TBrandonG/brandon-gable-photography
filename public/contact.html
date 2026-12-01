@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Brandon Gable Photography</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Brandon Gable Photography</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="albums/index.html">Albums</a>
+      <a href="travels/index.html">Travels</a>
+      <span class="active" aria-current="page">Contact</span>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Get in Touch</h2>
+    <p class="contact-intro">
+      Interested in a session, or just have a question? Send me a message
+      below and I'll get back to you as soon as I can. You can also find
+      me on Instagram at
+      <a href="https://www.instagram.com/BrandonGablePhoto" target="_blank" rel="noopener">@BrandonGablePhoto</a>.
+    </p>
+
+    <form class="contact-form" action="https://formspree.io/f/mzernbrw" method="POST">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="session">Session Type</label>
+      <select id="session" name="session">
+        <option>Wedding</option>
+        <option>Engagement</option>
+        <option>Portrait / Senior</option>
+        <option>Family</option>
+        <option>Other</option>
+      </select>
+
+      <label for="date">Preferred Date (optional)</label>
+      <input type="date" id="date" name="date">
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" required
+        placeholder="Tell me a little about what you're looking for..."></textarea>
+
+      <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+  </main>
+
+</body>
+</html>

@@ -110,40 +110,24 @@
     if (e.key === 'ArrowRight') next();
   });
 
-  // Swipe / drag
+  // Swipe / drag — no pointer capture, so taps always reach the links
   let startX = null;
-  let dragging = false;
   let suppressClickUntil = 0;
 
   track.addEventListener('pointerdown', (e) => {
     startX = e.clientX;
-    dragging = false;
   });
 
-  track.addEventListener('pointermove', (e) => {
-    if (startX === null || dragging) return;
-    if (Math.abs(e.clientX - startX) > 10) {
-      dragging = true;
-      track.setPointerCapture(e.pointerId);
-    }
-  });
-
-  track.addEventListener('pointerup', (e) => {
+  window.addEventListener('pointerup', (e) => {
     if (startX === null) return;
     const dx = e.clientX - startX;
-    if (dragging && dx > 50) { prev(); suppressClickUntil = Date.now() + 350; }
-    else if (dragging && dx < -50) { next(); suppressClickUntil = Date.now() + 350; }
+    if (dx > 50) { prev(); suppressClickUntil = Date.now() + 350; }
+    else if (dx < -50) { next(); suppressClickUntil = Date.now() + 350; }
     startX = null;
-    dragging = false;
   });
 
-  track.addEventListener('pointercancel', () => {
-    startX = null;
-    dragging = false;
-  });
+  window.addEventListener('pointercancel', () => { startX = null; });
 
-  // A swipe shouldn't also trigger the slide's link click —
-  // suppress only clicks within 350ms of a swipe ending
   track.addEventListener('click', (e) => {
     if (Date.now() < suppressClickUntil) {
       e.preventDefault();

@@ -112,26 +112,29 @@
 
   // Swipe / drag — no pointer capture, so taps always reach the links
   let startX = null;
-  let suppressClickUntil = 0;
+  let suppressNextClick = false;
 
   track.addEventListener('pointerdown', (e) => {
     startX = e.clientX;
+    suppressNextClick = false; // a new touch is a genuine tap, never suppress it
   });
 
   window.addEventListener('pointerup', (e) => {
     if (startX === null) return;
     const dx = e.clientX - startX;
-    if (dx > 50) { prev(); suppressClickUntil = Date.now() + 350; }
-    else if (dx < -50) { next(); suppressClickUntil = Date.now() + 350; }
+    if (dx > 50) { prev(); suppressNextClick = true; }
+    else if (dx < -50) { next(); suppressNextClick = true; }
     startX = null;
   });
 
   window.addEventListener('pointercancel', () => { startX = null; });
 
+  // Block only the synthetic click that follows a swipe
   track.addEventListener('click', (e) => {
-    if (Date.now() < suppressClickUntil) {
+    if (suppressNextClick) {
       e.preventDefault();
       e.stopPropagation();
+      suppressNextClick = false;
     }
   }, true);
 

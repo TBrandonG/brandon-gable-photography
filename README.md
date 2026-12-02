@@ -59,11 +59,7 @@ Copy an existing page (e.g. `public/contact.html`), adjust relative paths (`../`
 
 ## Key facts & resources
 
-- **GCP project:** `brandon-gable-photography` (number 236727026021), Blaze plan, $5/mo budget alert set.
-- **Hosting:** Firebase Hosting, site `brandon-gable-photography`. Custom domain brandongablephotography.com (registered at GoDaddy, expires Nov 5, 2027). `www` CNAMEs to the web.app domain.
-- **Photo bucket:** `gs://brandon-gable-photography-photos` (us-central1).
-- **CI identity:** service account `github-deployer@brandon-gable-photography.iam.gserviceaccount.com` (Firebase Hosting Admin + Storage Object Viewer on the bucket), via Workload Identity pool `github-pool` / provider `github-provider`, locked to repo `TBrandonG/brandon-gable-photography`.
-- **Contact form:** Formspree endpoint `https://formspree.io/f/mzernbrw`, delivers to photobg@gmail.com. Instagram: @BrandonGablePhoto.
+- **GCP project:** `brandon-gable-photography`
 - **Theme:** ivory (`--bg #FAF7F2`), Cormorant Garamond headings + Montserrat body. Header heights: desktop 117px / mobile 81px via `--header-h` (gallery bar sticky offset depends on it — re-measure if header size changes).
 
 ## Troubleshooting

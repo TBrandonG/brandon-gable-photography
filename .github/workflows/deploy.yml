@@ -1,0 +1,55 @@
+name: Deploy to Firebase Hosting
+
+on:
+  push:
+    branches: [main, '**']   # main -> prod, any other branch -> preview
+  workflow_dispatch:          # lets you trigger a deploy manually from GitHub
+
+permissions:
+  contents: read
+  id-token: write             # required for Workload Identity (GitHub mints the token)
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud (Workload Identity)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/236727026021/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+          service_account: github-deployer@brandon-gable-photography.iam.gserviceaccount.com
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Download photos from Cloud Storage
+        run: gcloud storage rsync -r gs://brandon-gable-photography-photos/images public/images
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: pip install Pillow
+
+      - name: Build gallery data and pages
+        run: |
+          python tools/build-galleries.py
+          python tools/build-pages.py
+
+      - name: Install Firebase CLI
+        run: npm install -g firebase-tools
+
+      - name: Deploy to production (main branch)
+        if: github.ref == 'refs/heads/main'
+        run: firebase deploy --only hosting --project brandon-gable-photography
+
+      - name: Deploy to preview channel (other branches)
+        if: github.ref != 'refs/heads/main'
+        run: |
+          CHANNEL=$(echo "${{ github.ref_name }}" | tr '/' '-' | tr '[:upper:]' '[:lower:]')
+          firebase hosting:channel:deploy "$CHANNEL" --expires 30d --project brandon-gable-photography

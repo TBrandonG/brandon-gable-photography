@@ -74,7 +74,7 @@ TEMPLATE = """<!DOCTYPE html>
 for output, title, json_file, back_label, back_href, power in PAGES:
     slug = os.path.splitext(os.path.basename(output))[0]  # davis.html -> davis
     back_slug = back_label.lower()
-    canonical = "https://brandongablephotography.com/" + output
+    canonical = "https://brandongablephotography.com/" + output.removeprefix("public/")
     og_image = "https://brandongablephotography.com/" + power.removeprefix("../")
     html = TEMPLATE.format(
         title=title,

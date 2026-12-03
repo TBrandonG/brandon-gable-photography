@@ -13,7 +13,7 @@
   --accent-dark: #8C7A5F;
   --font-heading: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Montserrat', Helvetica, Arial, sans-serif;
-  --header-h: 117px;
+  --header-h: 180px;
 }
 
 html {
@@ -31,7 +31,7 @@ body {
 
 /* Top bar */
 header {
-  padding: 1.25rem 1rem 1rem;
+  padding: 2.5rem 1rem 1.75rem;
   text-align: center;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
@@ -42,11 +42,11 @@ header {
 
 header h1 {
   font-family: var(--font-heading);
-  font-size: 2.4rem;
+  font-size: 3.6rem;
   font-weight: 500;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
   line-height: 1.2;
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 1rem 0;
 }
 
 h2 {
@@ -82,6 +82,8 @@ nav a:hover {
   text-decoration-color: var(--accent);
   text-underline-offset: 4px;
 }
+
+.nav-toggle { display: none; }
 
 /* Main content — centered, not full-width */
 main {
@@ -462,16 +464,18 @@ body.carousel-page main.carousel {
   .carousel-slide.crop-bottom.crop-x-60 img { object-position: 60% 85%; }
 
   :root {
-    --header-h: 81px;
+    --header-h: 55px;
   }
 
   header {
     padding: 0.75rem 0.5rem 0.5rem;
+    text-align: left;
+    padding-right: 3.5rem;
   }
 
   header h1 {
-    font-size: 1.5rem;
-    letter-spacing: 1px;
+    font-size: 1.35rem;
+    letter-spacing: 0.5px;
     margin: 0 0 0.35rem 0;
   }
 
@@ -482,11 +486,62 @@ body.carousel-page main.carousel {
     letter-spacing: 0.12em;
   }
 
+  .nav-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--muted);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  nav#site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    border-bottom: 1px solid var(--border);
+  }
+  nav#site-nav.open { max-height: 300px; padding: 0.5rem 0 1rem; }
+  nav#site-nav a, nav#site-nav span { padding: 0.6rem 0; margin: 0; }
+
   h2 {
     font-size: 1.8rem;
   }
 
+  .gallery-bar {
+    grid-template-columns: auto 1fr;
+  }
+
+  .gallery-bar .back-btn {
+    justify-self: start;
+  }
+
   .gallery-bar h1 {
+    justify-self: end;
+    text-align: right;
     font-size: 1.3rem;
   }
 

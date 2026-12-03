@@ -23,7 +23,10 @@
 <body>
   <header>
     <h1>Brandon Gable Photography</h1>
-    <nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav">
       <a href="../index.html">Home</a>
       <a href="../albums/">Albums</a>
       <span class="active" aria-current="page">Travels</span>
@@ -41,6 +44,7 @@
     <p>&copy; Brandon Gable Photography</p>
   </footer>
   
+  <script src="../js/nav.js"></script>
   <script src="../js/masonry.js"></script>
 </body>
 </html>

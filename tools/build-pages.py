@@ -45,7 +45,10 @@ TEMPLATE = """<!DOCTYPE html>
 
   <header>
     <h1>Brandon Gable Photography</h1>
-    <nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav">
       <a href="../index.html">Home</a>
       <a class="active" href="../albums/index.html#{back_slug}">Albums</a>
       <a href="../travels/index.html">Travels</a>
@@ -66,6 +69,7 @@ TEMPLATE = """<!DOCTYPE html>
     <div class="gallery" data-json="{json}" data-base="../" data-power="{power}"></div>
   </main>
 
+  <script src="../js/nav.js"></script>
   <script src="../js/masonry.js"></script>
 </body>
 </html>

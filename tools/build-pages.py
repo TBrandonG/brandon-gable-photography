@@ -62,6 +62,8 @@ TEMPLATE = """<!DOCTYPE html>
       <h1>{title}</h1>
     </div>
 
+    <a class="floating-back" href="{back_href}#{slug}">&larr; {back_label}</a>
+
     <div class="power-image">
      <img src="{power}" alt="{title}">
     </div>

@@ -27,6 +27,15 @@ TEMPLATE = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/favicon.ico">
   <title>{title} — Brandon Gable Photography</title>
+  <meta name="description" content="{title} — Brandon Gable Photography, Bowling Green, Kentucky.">
+  <link rel="canonical" href="{canonical}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brandon Gable Photography">
+  <meta property="og:title" content="{title} — Brandon Gable Photography">
+  <meta property="og:description" content="{title} — Brandon Gable Photography, Bowling Green, Kentucky.">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:image" content="{og_image}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,6 +74,8 @@ TEMPLATE = """<!DOCTYPE html>
 for output, title, json_file, back_label, back_href, power in PAGES:
     slug = os.path.splitext(os.path.basename(output))[0]  # davis.html -> davis
     back_slug = back_label.lower()
+    canonical = "https://brandongablephotography.com/" + output
+    og_image = "https://brandongablephotography.com/" + power.removeprefix("../")
     html = TEMPLATE.format(
         title=title,
         json=json_file,
@@ -72,7 +83,9 @@ for output, title, json_file, back_label, back_href, power in PAGES:
         back_href=back_href,
         power=power,
         slug=slug,
-        back_slug=back_slug
+        back_slug=back_slug,
+        canonical=canonical,
+        og_image=og_image
     )
     with open(output, "w", encoding="utf-8") as f:
         f.write(html)

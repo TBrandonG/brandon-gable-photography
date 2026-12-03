@@ -10,15 +10,18 @@ function shuffle(array) {
   return array;
 }
 
+let lastCols = null;
 function layoutMasonry() {
   const gallery = document.querySelector('.gallery');
   if (!gallery) return;
 
   const items = Array.from(gallery.querySelectorAll('img'));
 
+  const w = gallery.clientWidth || window.innerWidth;
   let cols = 3;
-  if (window.innerWidth <= 600) cols = 1;
-  else if (window.innerWidth <= 900) cols = 2;
+  if (w <= 600) cols = 1;
+  else if (w <= 900) cols = 2;
+  lastCols = cols;
 
   gallery.innerHTML = '';
   const columns = [];
@@ -187,15 +190,20 @@ async function buildGallery() {
   });
 
   layoutMasonry();
+  requestAnimationFrame(layoutMasonry);
+  setTimeout(layoutMasonry, 350);
 }
 
 window.addEventListener('load', buildGallery);
 
 let resizeTimer;
-let lastWidth = window.innerWidth;
 window.addEventListener('resize', () => {
-  if (window.innerWidth === lastWidth) return;  // URL bar show/hide — ignore
-  lastWidth = window.innerWidth;
+  const gallery = document.querySelector('.gallery');
+  if (!gallery) return;
+  const w = gallery.clientWidth || window.innerWidth;
+  const cols = w <= 600 ? 1 : (w <= 900 ? 2 : 3);
+  if (cols === lastCols) return;
+  lastCols = cols;
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(layoutMasonry, 200);
 });

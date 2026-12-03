@@ -192,7 +192,10 @@ async function buildGallery() {
 window.addEventListener('load', buildGallery);
 
 let resizeTimer;
+let lastWidth = window.innerWidth;
 window.addEventListener('resize', () => {
+  if (window.innerWidth === lastWidth) return;  // URL bar show/hide — ignore
+  lastWidth = window.innerWidth;
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(layoutMasonry, 200);
 });

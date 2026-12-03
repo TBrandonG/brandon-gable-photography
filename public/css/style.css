@@ -468,7 +468,7 @@ body.carousel-page main.carousel {
   .carousel-slide.crop-bottom.crop-x-60 img { object-position: 60% 85%; }
 
   :root {
-    --header-h: 55px;
+    --header-h: 53px;
   }
 
   header {
@@ -537,6 +537,7 @@ body.carousel-page main.carousel {
 
   .gallery-bar {
     grid-template-columns: 1fr;
+    top: calc(var(--header-h) - 2px);
   }
   .gallery-bar .back-btn {
     display: none;

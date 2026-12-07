@@ -573,4 +573,8 @@ body.carousel-page main.carousel {
   .floating-back:active {
     background: rgba(176,154,122,0.15);
   }
+
+  .gallery img, .power-image img {
+    cursor: default;
+  }
 }

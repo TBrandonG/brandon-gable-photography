@@ -100,6 +100,7 @@ function buildLightbox() {
 }
 
 function openLightbox(index) {
+  if (window.innerWidth <= 600) return;  // no lightbox on phones — images are already ~full size
   if (!lightboxEl) buildLightbox();
   lightboxIndex = index;
   showLightboxPhoto();
